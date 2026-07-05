@@ -54,7 +54,18 @@ async def read_root(request: Request):
     cursor.execute("SELECT * FROM notes ORDER BY created_at DESC")
     notes = cursor.fetchall()
     conn.close()
-    return templates.TemplateResponse(request=request, name="index.html", context={"notes": notes})
+    
+    # Преобразуем каждую заметку, чтобы дата стала строкой без секунд
+    formatted_notes = []
+    for note in notes:
+        # dict(note) нужен, чтобы мы могли изменить значение, так как RealDictRow защищен от записи
+        note_dict = dict(note) 
+        if note_dict['created_at']:
+            # Превращаем объект datetime в строку формата YYYY-MM-DD HH:MM
+            note_dict['created_at'] = note_dict['created_at'].strftime("%Y-%m-%d %H:%M")
+        formatted_notes.append(note_dict)
+
+    return templates.TemplateResponse(request=request, name="index.html", context={"notes": formatted_notes})
 
 @app.post("/add")
 async def add_note(title: str = Form(...), content: str = Form(...)):
