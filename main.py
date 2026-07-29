@@ -8,7 +8,7 @@ app = FastAPI()
 templates = Jinja2Templates(directory="templates")
 
 # --- НАСТРОЙКИ БАЗЫ ДАННЫХ ---
-DB_HOST = "172.20.10.2"  # Укажи IP-адрес второй виртуалки
+DB_HOST = "172.20.10.3"  # Укажи IP-адрес второй виртуалки
 DB_NAME = "notes_db"
 DB_USER = "vovapain"
 DB_PASS = "vovapain" # Укажи пароль, который ты создал на VM2
